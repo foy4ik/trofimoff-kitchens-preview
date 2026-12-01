@@ -6,14 +6,14 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f7f5ee">
   <title>Кухни на заказ в Екатеринбурге, проекты и цены | Трофимовские кухни</title>
-  <meta name="description" content="Кухни на заказ в Екатеринбурге. Фотографии установленных кухонь, цены и состав проектов. Артём Трофимов поможет с планировкой и приедет на замер.">
+  <meta name="description" content="Кухни на заказ в Екатеринбурге. Бесплатный проект и расчёт онлайн, фото и цены готовых кухонь. Для кухонь из наличия возможна установка за 7 дней.">
   <link rel="canonical" href="https://trofimoffmebel.ru/">
   <link rel="icon" href="site-assets/bear.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Трофимовские кухни">
   <meta property="og:title" content="Кухни на заказ в Екатеринбурге | Трофимовские кухни">
-  <meta property="og:description" content="Посмотрите готовые кухни, разберите цены и договоритесь о замере с Артёмом Трофимовым.">
+  <meta property="og:description" content="Посмотрите готовые кухни с ценами и получите бесплатный проект и расчёт онлайн.">
   <meta property="og:url" content="https://trofimoffmebel.ru/">
   <meta property="og:image" content="https://static.tildacdn.com/tild6339-3530-4132-a264-383834316330/5.jpg">
   <script type="application/ld+json">
@@ -286,7 +286,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 22px); }
     body { margin: 0; font: 400 1rem/1.65 var(--body); color: var(--ink); background: var(--white); }
-    body:has(dialog[open]) { overflow: hidden; }
     [hidden] { display: none !important; }
     a { color: inherit; text-decoration: none; }
     img, video, picture { display: block; max-width: 100%; }
@@ -344,7 +343,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     h1 span { display: block; color: var(--green); font-size: .865em; white-space: nowrap; }
     .hero-intro { max-width: 37ch; margin-top: 21px; color: var(--earth); font-size: clamp(1.0625rem, 1.6vw, 1.25rem); }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 25px; }
-    .hero-note { margin-top: 13px; font-size: .875rem; color: var(--earth); }
+    .hero-note { margin-top: 13px; max-width: 44ch; font-size: .875rem; color: var(--earth); }
+    .hero-note strong { color: var(--deep); }
     .hero-figure { border-radius: var(--round); overflow: hidden; background: var(--deep); color: var(--white); box-shadow: 0 20px 50px #42290b17; }
     .hero-photo { width: 100%; height: auto; aspect-ratio: 1.28; object-fit: cover; object-position: 52% 56%; background: #d8d8c6; }
     .hero-caption { display: flex; align-items: center; justify-content: space-between; gap: 8px 13px; padding: 16px 21px; }
@@ -452,7 +452,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .footer .legal .plain-btn { display: block; margin-top: 6px; text-align: left; }
 
     dialog { width: min(475px,calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: var(--round); background: var(--white); color: var(--ink); box-shadow: 0 25px 100px #171e14a0; }
-    dialog::backdrop { background: #26231775; }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop { background: #26231775; overflow: hidden; overscroll-behavior: contain; }
     .dialog-body { position: relative; padding: clamp(20px,5vw,32px); }
     .close-dialog { position: absolute; top: 11px; right: 11px; }
     .dialog-body h2 { min-height: 40px; padding-right: 41px; font-size: 1.875rem; text-wrap: wrap; }
@@ -550,17 +551,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <a class="logo" href="#top" aria-label="Трофимовские кухни, начало страницы"><img src="site-assets/logo.webp" width="420" height="199" alt="Трофимовские кухни"></a>
       <nav class="desktop-nav" aria-label="Основное меню">
         <a href="#projects">Проекты и цены</a>
-        <a href="#measure">Как проходит замер</a>
+        <a href="#measure">Как работаем</a>
         <a href="#about">О студии</a>
       </nav>
       <div class="header-actions">
-        <a class="btn primary header-cta" href="#booking" data-book="header">Записаться на замер <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
+        <a class="btn primary header-cta" href="#booking" data-book="header">Получить проект <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
         <button id="menu-trigger" class="icon-btn menu-trigger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav" hidden><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
     <nav id="mobile-nav" class="mobile-nav wrap" aria-label="Мобильное меню" hidden>
       <a href="#projects">Проекты и цены</a>
-      <a href="#measure">Как проходит замер</a>
+      <a href="#measure">Как работаем</a>
       <a href="#about">О студии</a>
       <a href="#faq">Частые вопросы</a>
     </nav>
@@ -571,12 +572,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 id="main-title">Кухни на заказ <span>в&nbsp;Екатеринбурге</span></h1>
-          <p class="hero-intro">Артём Трофимов приедет на замер, разберёт с вами планировку и покажет, из чего складывается стоимость кухни.</p>
+          <p class="hero-intro">Бесплатно подготовим проект кухни и расчёт онлайн. По вашему плану предложим планировку, подберём материалы и покажем, из чего складывается цена.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#booking" data-book="hero">Записаться на замер <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
+            <a class="btn primary" href="#booking" data-book="hero">Получить проект и расчёт <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
             <a class="action-link" href="#projects">Смотреть кухни и цены <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
-          <p class="hero-note">Можно начать с плана квартиры или фото помещения.</p>
+          <p class="hero-note"><strong>Кухня из наличия за 7 дней.</strong> Срок для вашей комплектации подтвердим при расчёте.</p>
         </div>
         <figure class="hero-figure">
           <picture>
@@ -618,7 +619,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <details class="project-details">
    <summary>Состав проекта и стоимость <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Светлые фасады «Лайт Грей», древесный декор «Шервуд» и пенал с тёплой подсветкой за бронзовым стеклом. Опубликованная цена включает гарнитур, столешницу, стеновые панели, витрину, доставку и сборку.</p>
    <div class="project-extra">
-    <a class="action-link" href="#booking" data-book="project">Обсудить похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="action-link" href="#booking" data-book="project">Рассчитать похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="action-link" data-published-project href="https://trofimoffmebel.ru/portfolio/style-fidji">Страница проекта <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
     <button class="plain-btn" type="button" data-share hidden>Поделиться ссылкой</button>
    </div>
@@ -635,7 +636,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <details class="project-details">
    <summary>Состав проекта и стоимость <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Матовые фасады «Смок», интегрированная ручка Gola, столешница и фартук «Дуб Бунратти». В опубликованную сумму входят корпуса, фасады, фурнитура, столешница, фартук и доставка с разгрузкой.</p>
    <div class="project-extra">
-    <a class="action-link" href="#booking" data-book="project">Обсудить похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="action-link" href="#booking" data-book="project">Рассчитать похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="action-link" data-published-project href="https://trofimoffmebel.ru/portfolio/attika-gola">Страница проекта <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
     <button class="plain-btn" type="button" data-share hidden>Поделиться ссылкой</button>
    </div>
@@ -652,7 +653,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <details class="project-details">
    <summary>Состав проекта и стоимость <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Матовые зелёные фасады, подсвеченная витрина и ящики с полным выдвижением. Гарнитур с доставкой стоил 195 230 ₽. Сборка и подключение техники составили 37 400 ₽.</p>
    <div class="project-extra">
-    <a class="action-link" href="#booking" data-book="project">Обсудить похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="action-link" href="#booking" data-book="project">Рассчитать похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="action-link" data-published-project href="https://trofimoffmebel.ru/portfolio/nesta">Страница проекта <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
     <button class="plain-btn" type="button" data-share hidden>Поделиться ссылкой</button>
    </div>
@@ -669,7 +670,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <details class="project-details">
    <summary>Состав проекта и стоимость <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Светлые фасады из МДФ, ящики с доводчиками и деревянная рабочая поверхность. Комплект стоил 96 900 ₽, сборка с подключением техники добавила 26 100 ₽. Условия доставки уточняются для нового заказа.</p>
    <div class="project-extra">
-    <a class="action-link" href="#booking" data-book="project">Обсудить похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="action-link" href="#booking" data-book="project">Рассчитать похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="action-link" data-published-project href="https://trofimoffmebel.ru/portfolio/fidji">Страница проекта <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
     <button class="plain-btn" type="button" data-share hidden>Поделиться ссылкой</button>
    </div>
@@ -686,7 +687,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <details class="project-details">
    <summary>Состав проекта и стоимость <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Два оттенка фасадов разделяют верх и низ. Гарнитур, материалы и доставка в опубликованной смете стоят 192 750 ₽. В итог также входят монтаж и подключение техники.</p>
    <div class="project-extra">
-    <a class="action-link" href="#booking" data-book="project">Обсудить похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="action-link" href="#booking" data-book="project">Рассчитать похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="action-link" data-published-project href="https://trofimoffmebel.ru/portfolio/style1">Страница проекта <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
     <button class="plain-btn" type="button" data-share hidden>Поделиться ссылкой</button>
    </div>
@@ -703,7 +704,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <details class="project-details">
    <summary>Состав проекта и стоимость <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Белые матовые фасады, древесный декор на столешнице и фартуке. В опубликованную цену входят гарнитур, столешница, стеновая панель, фурнитура, доставка и монтаж.</p>
    <div class="project-extra">
-    <a class="action-link" href="#booking" data-book="project">Обсудить похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="action-link" href="#booking" data-book="project">Рассчитать похожую кухню <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="action-link" data-published-project href="https://trofimoffmebel.ru/portfolio/style5">Страница проекта <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
     <button class="plain-btn" type="button" data-share hidden>Поделиться ссылкой</button>
    </div>
@@ -726,14 +727,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section class="section measure" id="measure" aria-labelledby="measure-title">
       <div class="wrap measure-grid">
         <div class="measure-intro">
-          <h2 id="measure-title">Что решаем на замере</h2>
-          <p>Удобство кухни начинается с планировки. На месте видно, где проходят трубы, на какую сторону открыть дверцу холодильника и хватит ли места перед ящиком.</p>
-          <a class="btn primary" href="#booking" data-book="measure">Договориться о замере <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
+          <h2 id="measure-title">Как работаем</h2>
+          <p>Начинаем с бесплатного проекта и расчёта онлайн. Когда вас устроят планировка и цена, Артём приедет на контрольный замер с образцами.</p>
+          <a class="btn primary" href="#booking" data-book="process">Получить проект и расчёт <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
         </div>
         <ol class="measure-list">
-          <li><div><h3>Снимаем размеры</h3><p>Проверяем стены, углы, высоту и выводы коммуникаций.</p></div></li>
-          <li><div><h3>Обсуждаем ваш быт</h3><p>Уточняем, какая нужна техника, что хранить под рукой и на какой высоте удобно работать.</p></div></li>
-          <li><div><h3>Готовим проект и смету</h3><p>Согласуем планировку, фасады и фурнитуру. Стоимость и сроки закрепляем в договоре перед началом работ.</p></div></li>
+          <li><div><h3>Заявка в чате</h3><p>Пришлите план квартиры, примерные размеры или фото помещения. Расскажите, какую кухню хотите.</p></div></li>
+          <li><div><h3>Бесплатный проект и расчёт</h3><p>Удалённо готовим планировку под ваши размеры и подробно показываем, из чего складывается стоимость.</p></div></li>
+          <li><div><h3>Подбор материалов</h3><p>Онлайн обсуждаем фасады, столешницу, фурнитуру и технику. Уточняем проект и цену перед выездом.</p></div></li>
+          <li><div><h3>Контрольный замер</h3><p>После согласования проекта и цены Артём бесплатно выезжает на контрольный замер. Привозит подготовленный договор и образцы фасадов, столешниц и ручек. Проверяет размеры стен и отмечает места для розеток по проекту.</p></div></li>
+          <li><div><h3>Договор и доставка</h3><p>Подтверждаем комплектацию, стоимость и срок в договоре. После аванса готовим комплект и привозим в согласованную дату.</p></div></li>
+          <li><div><h3>Монтаж</h3><p>Собираем и устанавливаем кухню по согласованному проекту.</p></div></li>
         </ol>
       </div>
     </section>
@@ -743,8 +747,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <figure class="about-photo"><img src="site-assets/artem.webp" loading="lazy" decoding="async" width="1100" height="825" alt="Артём Трофимов за столом с образцами фасадов и столешниц"></figure>
         <div class="about-copy">
           <h2 id="about-title">За проект отвечает Артём Трофимов</h2>
-          <p>Основатель студии начинал со сборки кухонь и лично выезжает на замеры. На месте он поможет решить, куда поставить кофемашину и как открыть посудомойку, когда рядом выдвинут ящик.</p>
-          <p>После согласования проекта проверяем комплектацию перед доставкой и сборкой.</p>
+          <p>Основатель студии начинал со сборки кухонь. При проектировании он учитывает бытовые детали и подсказывает, как разместить технику, чтобы дверцы и ящики открывались свободно.</p>
+          <p>На контрольном замере Артём сверяет проект с помещением, показывает образцы и отмечает, где по проекту нужны розетки.</p>
         </div>
       </div>
     </section>
@@ -813,20 +817,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <section class="section faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
-        <h2 id="faq-title">Перед первым замером</h2>
+        <h2 id="faq-title">Что важно до заказа кухни</h2>
         <div class="questions">
-          <details><summary>Когда лучше обращаться, если ремонт ещё идёт? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Прислать план можно до отделки. Тогда обсудим расположение техники, розеток и воды. Точный замер привяжем к этапу ремонта и готовности помещения.</p></details>
-          <details><summary>Что подготовить к разговору? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Подойдёт план квартиры, адрес или район, фотография помещения и список техники, если вы уже её выбрали. Можно начать с любого из этих пунктов.</p></details>
+          <details><summary>Когда лучше обращаться, если ремонт ещё идёт? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Прислать план можно до отделки. Тогда обсудим расположение техники, розеток и воды. Контрольный замер согласуем после утверждения проекта и расчёта.</p></details>
+          <details><summary>Что подготовить к разговору? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Для бесплатного проекта подойдёт план квартиры, примерные размеры или фото помещения. Если техника уже выбрана, пришлите её размеры или модели.</p></details>
           <details><summary>Что влияет на мой расчёт? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Планировка, размеры, выбор фасадов, столешницы и наполнение шкафов. В смете вы увидите, какие материалы и работы мы учли.</p></details>
           <details><summary>Можно заказать кухню как на фото? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Выберите работу в портфолио, пришлите ссылку или название. Обсудим нужные вам детали и адаптируем проект к вашей планировке.</p></details>
-          <details><summary>Где вы выезжаете на замер? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Работаем в Екатеринбурге. Напишите район и на какой стадии ремонт, чтобы согласовать время.</p></details>
+          <details>
+            <summary>Сколько стоит выезд на замер? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>После согласования проекта и расчёта контрольный замер перед договором бесплатный. Отдельный выезд до проекта в Екатеринбурге стоит 2 000 ₽. За городом ориентир 3 000 ₽, точная стоимость зависит от расстояния. При заказе кухни компенсируем оплату отдельного выезда.</p>
+          </details>
+          <details>
+            <summary>Когда кухня будет готова? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Многие комплектации уже есть на складе в Екатеринбурге. Кухни из наличия можем доставить и установить за 7 дней. Для некоторых комплектов монтаж возможен уже через 3 дня. Срок для вашего проекта уточним при расчёте и закрепим в договоре.</p>
+          </details>
         </div>
       </div>
     </section>
 
     <section class="booking" id="booking" aria-labelledby="booking-title">
       <div class="wrap booking-inner">
-        <div><h2 id="booking-title">Начнём с вашей планировки</h2><p>Напишите в мессенджер. Обсудим, какая кухня вам нужна, и согласуем время замера.</p></div>
+        <div><h2 id="booking-title">Получите бесплатный проект и расчёт</h2><p>Напишите в Telegram или MAX. Пришлите план, размеры или фото, чтобы мы смогли предложить планировку и рассчитать стоимость онлайн.</p></div>
         <div class="booking-buttons">
           <a class="btn light" href="https://t.me/TrofimoffMebelCRM_bot?start=webcatalog" data-channel="telegram" data-source="footer" target="_blank" rel="noopener noreferrer">Написать в Telegram <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
           <a class="btn inverse" href="https://max.ru/id667003888215_bot?start=webcatalog" data-channel="max" data-source="footer" target="_blank" rel="noopener noreferrer">Написать в MAX <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
@@ -845,11 +856,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
   </footer>
 
-  <dialog id="book-dialog" aria-labelledby="book-title">
+  <dialog id="book-dialog" aria-labelledby="book-title" aria-describedby="book-help">
     <div class="dialog-body">
       <form method="dialog"><button class="icon-btn close-dialog" type="submit" aria-label="Закрыть" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
-      <h2 id="book-title">Записаться на замер</h2>
-      <p id="book-help">Выберите мессенджер и напишите в чат студии. Артём уточнит детали и согласует удобное время.</p>
+      <h2 id="book-title">Бесплатный проект и расчёт</h2>
+      <p id="book-help">Напишите в чат студии и пришлите план, размеры или фото помещения. Проект и расчёт подготовим онлайн.</p>
       <div id="project-context" hidden>
         <label for="project-draft">Текст для сообщения</label>
         <textarea id="project-draft" rows="3" readonly></textarea>
@@ -877,7 +888,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <form method="dialog"><button class="icon-btn close-dialog" type="submit" aria-label="Закрыть" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
       <h2 id="privacy-title">Политика конфиденциальности</h2>
       <p>Закладки сохраняются в этом браузере. Чтобы их удалить, нажмите на значок закладки в проекте повторно.</p>
-      <p>Переписка ведётся в Telegram или MAX. Вы сами выбираете, какую информацию отправить, чтобы студия могла ответить и согласовать замер.</p>
+      <p>Переписка ведётся в Telegram или MAX. Вы сами выбираете, какую информацию отправить для обсуждения проекта и расчёта.</p>
     </div>
   </dialog>
   <script>
@@ -1011,14 +1022,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         bookingSource = link.dataset.book;
         discussedProject = card?.dataset.projectId || '';
         context.hidden = !card;
-        bookingTitle.textContent = card ? 'Обсудить похожую кухню' : 'Записаться на замер';
-        bookingHelp.textContent = card ? 'Скопируйте сообщение и отправьте его в чате студии.' :
-          'Выберите мессенджер и напишите в чат студии. Артём уточнит детали и согласует удобное время.';
-        draft.value = card ? 'Здравствуйте! Хочу обсудить кухню как в проекте «' +
-          card.dataset.projectName + '». Подскажите, когда можно договориться о замере?' : '';
+        bookingTitle.textContent = card ? 'Рассчитать похожую кухню' : 'Бесплатный проект и расчёт';
+        bookingHelp.textContent = card ? 'Скопируйте сообщение и отправьте его в чат студии. Можно сразу приложить план или фото помещения.' :
+          'Напишите в чат студии и пришлите план, размеры или фото помещения. Проект и расчёт подготовим онлайн.';
+        draft.value = card ? 'Здравствуйте! Хочу бесплатный проект и расчёт кухни по примеру «' +
+          card.dataset.projectName + '».' : '';
         document.querySelector('#copy-draft-status').textContent = '';
         bookingDialog.showModal();
-        recordIntent('measure_open', { source: bookingSource, project: discussedProject });
+        recordIntent('estimate_open', { source: bookingSource, project: discussedProject });
       });
     }
 
