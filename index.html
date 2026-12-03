@@ -2,9 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="noindex, follow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f7f5ee">
+  <meta name="theme-color" content="#f5f0e5">
   <title>Кухни на заказ в Екатеринбурге, проекты и цены | Трофимовские кухни</title>
   <meta name="description" content="Кухни на заказ в Екатеринбурге. Бесплатный проект и расчёт онлайн, фото и цены готовых кухонь. Для кухонь из наличия возможна установка за 7 дней.">
   <link rel="canonical" href="https://trofimoffmebel.ru/">
@@ -68,7 +68,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -163,7 +163,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -399,37 +399,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .empty-state .btn { margin-top: 14px; }
 
     .measure { background: var(--sage); }
-    .measure-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(23px, 7vw, 110px); }
-    .measure-intro p, .about-copy p { margin-top: 16px; max-width: 48ch; font-size: 1.0625rem; color: var(--earth); }
-    .measure-intro .btn { margin-top: 23px; }
-    .measure-list { padding: 0; counter-reset: measure; list-style: none; }
-    .measure-list li { position: relative; display: grid; grid-template-columns: 43px minmax(0, 1fr); gap: 15px; padding: 16px 0; border-top: 1px solid #c9d2be; counter-increment: measure; }
-    .measure-list li:first-child { padding-top: 0; border-top: 0; }
-    .measure-list li:last-child { padding-bottom: 0; }
-    .measure-list li::before { content: counter(measure); display: grid; align-self: start; place-items: center; width: 38px; height: 38px; border: 1px solid #bbc9ae; color: var(--green); border-radius: 100%; font: 750 1rem/1 var(--head); }
-    .measure-list h3 { margin-top: 4px; }
-    .measure-list p { max-width: 47ch; margin-top: 7px; color: var(--earth); }
+    .about-copy p { margin-top: 16px; max-width: 48ch; font-size: 1.0625rem; color: var(--earth); }
 
     .about-grid { display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr); align-items: center; gap: clamp(24px, 6vw, 87px); }
     .about-photo { overflow: hidden; border-radius: var(--round); background: var(--sage); }
     .about-photo img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
-    .videos { background: var(--paper); }
-    .video-intro { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 23px; }
-    .video-controls { display: flex; align-items: center; gap: 8px; }
-    .video-rail {
-      display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 4); gap: 16px;
-      overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #a9b49b transparent; padding-bottom: 10px;
-      overscroll-behavior-inline: contain;
-    }
-    .video-card { min-width: 0; scroll-snap-align: start; }
-    .video-card h3 { margin-top: 8px; font-size: 1.0625rem; }
-    .video-box { position: relative; aspect-ratio: 9 / 16; isolation: isolate; overflow: hidden; border-radius: var(--round); background: var(--deep); }
-    .video-box :is(img,video) { width: 100%; height: 100%; object-fit: cover; }
-    .video-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; width: 57px; height: 57px; place-items: center; border: 0; border-radius: 50%; background: var(--white); color: var(--deep); box-shadow: 0 6px 21px #0003; }
-    .video-play:hover { background: var(--sage); }
-    .video-error { position: absolute; inset: auto 8px 8px; padding: 7px; background: white; border-radius: var(--small-round); font-size: .875rem; }
-    .video-box :focus-visible { outline-color: var(--white); }
-    .video-card .source-link { color: var(--green); font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; }
 
     .faq-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(22px,6vw,75px); }
     .questions details { border-top: 1px solid var(--line); }
@@ -485,10 +459,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .hero-grid { gap: 22px; }
       .hero-caption { padding: 12px; }
       .hero-caption span { font-size: .8125rem; }
-      .video-rail { grid-auto-columns: calc((100% - 32px) / 3); }
     }
     @media (max-width: 700px) {
-      .hero-grid, .portfolio-intro, .project-grid, .measure-grid, .about-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-grid, .portfolio-intro, .project-grid, .about-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
       .hero-copy { padding-bottom: 0; }
       h1 { font-size: clamp(2.62rem, 9.9vw, 4.25rem); letter-spacing: -.06em; }
       h1 span { font-size: 1em; }
@@ -503,7 +476,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .project-title { flex-wrap: nowrap; }
       .project-title .price { text-align: right; }
       .project-grid { gap: 17px; margin-top: 14px; }
-      .video-rail { grid-auto-columns: min(64%, 280px); gap: 10px; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .footer .legal { grid-column: 1/-1; }
     }
@@ -517,7 +489,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .hero-price strong { font-size: 1.125rem; }
       .project-controls { gap: 5px; }
       [data-filter] { padding-inline: 8px; font-size: .875rem; }
-      .video-intro { align-items: start; flex-direction: column; }
     }
     @media (max-width: 350px) { h1 { font-size: 2.28rem; } }
     @media (prefers-reduced-motion: no-preference) {
@@ -526,11 +497,333 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .is-entering { animation: settle .55s var(--motion) both; }
       @keyframes settle { from { opacity: .75; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+
+    @font-face {
+      font-family: Lora;
+      src: url(site-assets/lora-italic-cyrillic.woff2) format("woff2");
+      font-style: italic;
+      font-display: swap;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: Lora;
+      src: url(site-assets/lora-italic-latin.woff2) format("woff2");
+      font-style: italic;
+      font-display: swap;
+      unicode-range: U+0000-00FF, U+2000-206F;
     }
 
+    :root {
+      --paper: #f5f0e5;
+      --sage: #edf0e7;
+      --forest: #23372a;
+      --green: #284610;
+      --deep: #213313;
+      --ink: #42290b;
+      --earth: #514638;
+      --line: #ded8cb;
+      --wrap: 1352px;
+      --margin: clamp(24px, 4.5vw, 78px);
+      --header: 76px;
+      --round: 12px;
+      --serif: Lora, Georgia, serif;
+      --head: Poppins, Manrope, system-ui, sans-serif;
+    }
+
+    .header { background: var(--paper); border-bottom: 0; }
+    .header .logo img { width: 118px; }
+    .desktop-nav { gap: clamp(18px, 2.45vw, 42px); }
+    .header-cta { min-height: 46px; }
+
+    .hero { padding: clamp(32px, 4.9vw, 76px) 0 clamp(36px, 5vw, 78px); }
+    .hero-grid { grid-template-columns: minmax(0, .79fr) minmax(0, 1.21fr); gap: clamp(28px, 5vw, 86px); }
+    .hero-copy { padding: 0; }
+    .hero h1 {
+      font: 800 clamp(2.4rem, 4.65vw, 4.8rem)/1.035 var(--head);
+      letter-spacing: -.055em;
+    }
+    .hero-slogan { margin-top: clamp(14px, 2vw, 26px); max-width: 20ch; color: var(--green); font: italic 400 clamp(1.63rem, 2.75vw, 2.7rem)/1.15 var(--serif); letter-spacing: -.035em; }
+    .hero-intro { max-width: 40ch; font-size: clamp(1.125rem, 1.6vw, 1.25rem); line-height: 1.57; }
+    .hero-actions { margin-top: clamp(18px, 2.3vw, 32px); }
+    .hero-note { margin-top: 18px; font-size: .81rem; }
+    .hero-figure { color: var(--ink); background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
+    .hero-photo { aspect-ratio: 1.3; border-radius: 14px; object-position: center 43%; background: #d7c8b3; }
+    .hero-caption { gap: 8px; padding: 11px 1px 0; }
+    .hero-caption span { color: var(--earth); font-size: .8125rem; }
+    .hero-caption span:first-child { font-weight: 750; }
+
+    main h2 { font: 800 clamp(2.2rem, 3.65vw, 3.7rem)/1.09 var(--head); letter-spacing: -.05em; }
+    .portfolio { background: #fbf9f4; }
+    .portfolio-intro { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
+    .portfolio-intro h2 { max-width: 15ch; }
+    .project-grid { gap: clamp(16px, 2.3vw, 34px); }
+    .project { box-shadow: none; border: 0; background: #f2ede1; }
+    .project-media { aspect-ratio: 1.52; }
+    .project-media [data-save] { box-shadow: none; }
+    .project-title h3 { font-family: var(--head); font-weight: 800; letter-spacing: -.035em; }
+    .project-details { border: 0; }
+    .portfolio-end .action-link { text-decoration: underline; text-underline-offset: .22em; }
+
+    .about { background: var(--paper); }
+    .about-grid { grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); }
+    .about-photo img { aspect-ratio: 5 / 4; object-position: center 61%; }
+
+    .reviews { background: var(--forest); color: var(--white); }
+    .review-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: clamp(22px, 4vw, 42px); }
+    .review-heading p { color: #e0e6d9; }
+    .review-controls { display: flex; gap: 9px; }
+    .review-controls button { border-color: #9eab98; color: #f9f5eb; background: transparent; }
+    .review-controls button:hover:not(:disabled) { background: #3a503e; }
+    .reviews :focus-visible { outline-color: #eee2bc; }
+    .review-rail {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 28px) / 2.73);
+      gap: 14px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-color: #96a690 transparent;
+      scrollbar-width: thin;
+      padding: 4px 4px 12px;
+    }
+    #review-dialog { width: min(820px, calc(100% - 32px)); }
+    .review-dialog-inner { position: relative; padding: clamp(16px, 3.4vw, 30px); }
+    .review-dialog-inner h2 { font: 800 1.33rem/1.26 var(--head); letter-spacing: -.037em; padding-right: 50px; }
+    .dialog-close { position: absolute; top: 11px; right: 11px; }
+
+    .faq { background: #fbf9f4; }
+    .questions details, .questions details:last-child { background: #f1ede2; border: 0; border-radius: 8px; padding-inline: 16px; }
+    .questions details + details { margin-top: 8px; }
+    .booking { background: var(--forest); }
+    .footer { background: var(--paper); }
+
+    @media (max-width: 950px) {
+      .hero h1 { font-size: clamp(2.25rem, 4.9vw, 4.3rem); }
+      .review-rail { grid-auto-columns: calc((100% - 22px) / 2.35); }
+    }
+    @media (max-width: 830px) {
+      :root { --header: 68px; }
+      .header .logo img { width: 101px; }
+    }
+    @media (max-width: 760px) {
+      .hero-grid, .portfolio-intro, .about-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero h1 { font-size: clamp(2.45rem, 8.5vw, 4.25rem); }
+      .hero-photo { aspect-ratio: 1.26; }
+      .hero-note { margin-top: 10px; }
+      .about-grid { gap: 22px; }
+      .review-rail { grid-auto-columns: min(75%, 320px); }
+      .booking h2 { font-size: clamp(1.85rem, 7.5vw, 2.65rem); text-wrap: balance; }
+    }
+    @media (max-width: 410px) {
+      :root { --margin: 18px; }
+      .hero h1 { font-size: clamp(2.15rem, 9.1vw, 2.85rem); }
+      .review-heading { align-items: start; flex-direction: column; }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .project-media img { transition: transform .6s var(--motion); }
+      .project-media:hover img { transform: scale(1.035); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn:active, .icon-btn:active { transform: none; }
+    }
+
+    /* Photography, project rhythm and the three-step path. */
+    .hero-copy { min-width: 0; }
+    .hero h1 { overflow-wrap: normal; }
+    .hero-slogan { max-width: 23ch; }
+    .hero-intro { font-size: clamp(1.05rem, 1.55vw, 1.2rem); }
+    .hero-caption span:last-child { text-align: right; }
+
+    .portfolio-intro h2 { max-width: 16ch; }
+    .project-title h3 { font-size: clamp(1.15rem, 1.9vw, 1.58rem); }
+    .project-details { border-top: 1px solid #ded5c5; }
+    @media (min-width: 1130px) {
+      .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .project-body { padding: clamp(15px, 1.5vw, 23px); }
+      .price strong { font-size: clamp(1.15rem, 1.7vw, 1.5rem); }
+    }
+    @media (max-width: 760px) {
+      .project-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .measure { background: var(--sage); }
+    .measure-heading { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; gap: 20px; }
+    .measure-heading h2 { max-width: 14ch; text-wrap: wrap; }
+    .measure-heading p { max-width: 42ch; margin-top: 0; }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 29px);
+      margin-top: clamp(24px, 4.2vw, 54px); padding: 0; list-style: none;
+      counter-reset: process;
+    }
+    .process-card { min-width: 0; counter-increment: process; border-top: 1px solid #b9c3aa; }
+    .process-media { margin-top: 13px; aspect-ratio: 1.55; overflow: hidden; border-radius: var(--round); background: #d7ddcb; }
+    .process-media img { width: 100%; height: 100%; object-fit: cover; }
+    .process-card:nth-child(2) img { object-position: center 70%; }
+    .process-card:nth-child(3) img { object-position: center 59%; }
+    .process-content { position: relative; margin-top: clamp(13px, 2vw, 23px); padding-left: 52px; }
+    .process-content::before {
+      content: counter(process, decimal-leading-zero) / ""; position: absolute; inset: 0 auto auto 0;
+      display: grid; place-items: center; width: 37px; height: 37px; border: 1px solid #aeb9a3;
+      border-radius: 50%; color: var(--green); font-size: .75rem; font-weight: 800;
+    }
+    .process-content h3 { padding-top: 6px; font-size: clamp(1.05rem, 1.9vw, 1.35rem); }
+    .process-content p { margin-top: 8px; color: var(--earth); max-width: 48ch; }
+    .process-content .action-link { margin-top: 4px; font-size: .9rem; }
+
+    .review-rail { column-gap: 14px; padding-inline: 5px; scroll-padding-inline: 5px; }
+    .review-card { scroll-snap-align: start; min-width: 0; }
+    .review-card a {
+      isolation: isolate; position: relative; display: flex; align-items: end;
+      min-height: 235px; aspect-ratio: 1.27; padding: clamp(14px, 2vw, 24px);
+      overflow: hidden; border-radius: var(--round); background: #40503b;
+    }
+    .review-card img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 43%; }
+    .review-card a::after {
+      content: ""; z-index: -1; position: absolute; inset: 0;
+      background: linear-gradient(180deg, #1d211014 24%, #17210d2b 49%, #101708ed 100%);
+    }
+    .review-card a > span { display: flex; width: 100%; align-items: end; justify-content: space-between; gap: 12px; font-weight: 800; line-height: 1.3; }
+    .review-card small { font-size: .8125rem; font-weight: 700; color: #ecebdf; white-space: nowrap; }
+    .review-play {
+      position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+      display: grid; place-items: center; width: 55px; height: 55px; padding: 17px;
+      color: var(--forest); border: 1px solid #fff; background: #faf8f0; border-radius: 50%;
+    }
+    .review-card a:hover .review-play { background: #e7eddc; }
+    #review-dialog { width: min(460px, calc(100% - 28px)); }
+    .review-player {
+      width: 100%; height: min(68dvh, 550px); margin-block: 14px 3px; object-fit: contain;
+      background: #141d11; border-radius: 8px;
+    }
+
+    .booking-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(22px, 6vw, 92px); }
+    .booking h2 { max-width: 14ch; }
+    .booking-buttons { margin-top: clamp(18px, 3vw, 29px); }
+    .booking-visual { position: relative; }
+    .booking-visual img { width: 100%; height: auto; aspect-ratio: 1.58; object-fit: cover; object-position: 70%; border-radius: var(--round); }
+    .booking-visual figcaption { margin-top: 6px; color: #e0e6d9; font-size: .8125rem; }
+
+    @media (max-width: 900px) {
+      .process-content { padding-left: 0; }
+      .process-content::before { position: static; width: 32px; height: 32px; margin-bottom: 5px; }
+    }
+    @media (max-width: 760px) {
+      .measure-heading, .process-grid, .booking-inner { grid-template-columns: minmax(0, 1fr); }
+      .measure-heading { gap: 11px; }
+      .process-card + .process-card { margin-top: 13px; }
+      .process-content { padding-left: 45px; }
+      .process-content::before { position: absolute; }
+      .review-rail { grid-auto-columns: min(76%, 340px); }
+      .review-card a { min-height: 220px; aspect-ratio: 1.12; }
+      .booking h2 { max-width: none; text-wrap: wrap; }
+    }
+    @media (max-width: 410px) {
+      .hero-caption span { font-size: .74rem; }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .review-play { transition: transform .24s var(--motion), background-color .24s var(--motion); }
+      .review-card a:hover .review-play { transform: translate(-50%, -50%) scale(1.06); }
+    }
   </style>
+  <!-- Lora font license
+Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+  -->
+
 </head>
 <body id="top">
   <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -552,6 +845,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <nav class="desktop-nav" aria-label="Основное меню">
         <a href="#projects">Проекты и цены</a>
         <a href="#measure">Как работаем</a>
+        <a href="#reviews">Отзывы</a>
         <a href="#about">О студии</a>
       </nav>
       <div class="header-actions">
@@ -562,7 +856,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <nav id="mobile-nav" class="mobile-nav wrap" aria-label="Мобильное меню" hidden>
       <a href="#projects">Проекты и цены</a>
       <a href="#measure">Как работаем</a>
-      <a href="#about">О студии</a>
+      <a href="#reviews">Отзывы</a>
+        <a href="#about">О студии</a>
       <a href="#faq">Частые вопросы</a>
     </nav>
   </header>
@@ -571,23 +866,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section class="hero" aria-labelledby="main-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="main-title">Кухни на заказ <span>в&nbsp;Екатеринбурге</span></h1>
-          <p class="hero-intro">Бесплатно подготовим проект кухни и расчёт онлайн. По вашему плану предложим планировку, подберём материалы и покажем, из чего складывается цена.</p>
+          <h1 id="main-title">Трофимовские кухни</h1>
+          <p class="hero-slogan">Кухня, где хочется быть вместе.</p>
+          <p class="hero-intro">Кухни на заказ в Екатеринбурге, от проекта до установки. По плану или фото бесплатно подготовим проект и расчёт онлайн.</p>
           <div class="hero-actions">
             <a class="btn primary" href="#booking" data-book="hero">Получить проект и расчёт <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
-            <a class="action-link" href="#projects">Смотреть кухни и цены <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="action-link" href="#projects">Работы и цены <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
-          <p class="hero-note"><strong>Кухня из наличия за 7 дней.</strong> Срок для вашей комплектации подтвердим при расчёте.</p>
+          <p class="hero-note">Кухни из наличия можем установить за 7 дней. Срок уточним при расчёте.</p>
         </div>
         <figure class="hero-figure">
-          <picture>
-            <source media="(max-width: 700px)" srcset="site-assets/nesta-mobile.webp">
-            <img class="hero-photo" src="site-assets/nesta.webp" width="1350" height="1013" fetchpriority="high" alt="Установленная угловая кухня «Неста» с зелёными фасадами и подсвеченной витриной">
-          </picture>
-          <figcaption class="hero-caption">
-            <div><a href="#project-nesta" data-project-jump="nesta">Кухня «Неста» <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a><span>«Мени Грин» · Угловая планировка</span></div>
-            <div class="hero-price"><strong>232&#8239;630&nbsp;₽</strong><span>Проект со сборкой</span></div>
-          </figcaption>
+          <img class="hero-photo" src="site-assets/founder-hero.webp" srcset="site-assets/founder-hero-small.webp 800w, site-assets/founder-hero.webp 1536w" sizes="(max-width: 760px) 94vw, 58vw" width="1536" height="1024" fetchpriority="high" alt="Артём Трофимов и модель на кухне с ореховыми фасадами. Визуализация для макета.">
+          <figcaption class="hero-caption"><span>Артём Трофимов · основатель студии</span><span>Визуализация для макета</span></figcaption>
         </figure>
       </div>
     </section>
@@ -595,7 +885,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section class="section portfolio" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-intro portfolio-intro">
-          <h2 id="projects-title">Готовые кухни и их стоимость</h2>
+          <h2 id="projects-title">Кухни, которые мы сделали</h2>
           <p>Посмотрите на кухни после монтажа и сравните, что вошло в смету каждой работы.</p>
         </div>
         <div class="project-controls" hidden>
@@ -725,26 +1015,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </section>
 
     <section class="section measure" id="measure" aria-labelledby="measure-title">
-      <div class="wrap measure-grid">
-        <div class="measure-intro">
-          <h2 id="measure-title">Как работаем</h2>
-          <p>Начинаем с бесплатного проекта и расчёта онлайн. Когда вас устроят планировка и цена, Артём приедет на контрольный замер с образцами.</p>
-          <a class="btn primary" href="#booking" data-book="process">Получить проект и расчёт <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
+      <div class="wrap">
+        <div class="section-intro measure-heading">
+          <h2 id="measure-title">От плана до готовой кухни</h2>
+          <p>Начнём с проекта и расчёта онлайн. Артём приедет с образцами, когда вас устроят планировка и цена.</p>
         </div>
-        <ol class="measure-list">
-          <li><div><h3>Заявка в чате</h3><p>Пришлите план квартиры, примерные размеры или фото помещения. Расскажите, какую кухню хотите.</p></div></li>
-          <li><div><h3>Бесплатный проект и расчёт</h3><p>Удалённо готовим планировку под ваши размеры и подробно показываем, из чего складывается стоимость.</p></div></li>
-          <li><div><h3>Подбор материалов</h3><p>Онлайн обсуждаем фасады, столешницу, фурнитуру и технику. Уточняем проект и цену перед выездом.</p></div></li>
-          <li><div><h3>Контрольный замер</h3><p>После согласования проекта и цены Артём бесплатно выезжает на контрольный замер. Привозит подготовленный договор и образцы фасадов, столешниц и ручек. Проверяет размеры стен и отмечает места для розеток по проекту.</p></div></li>
-          <li><div><h3>Договор и доставка</h3><p>Подтверждаем комплектацию, стоимость и срок в договоре. После аванса готовим комплект и привозим в согласованную дату.</p></div></li>
-          <li><div><h3>Монтаж</h3><p>Собираем и устанавливаем кухню по согласованному проекту.</p></div></li>
+        <ol class="process-grid">
+          <li class="process-card">
+            <figure class="process-media"><img src="site-assets/materials-study.webp" width="990" height="660" loading="lazy" decoding="async" alt="Визуализация образцов фасадов и столешницы рядом с чертежом"></figure>
+            <div class="process-content">
+              <h3>Проект и смета</h3>
+              <p>Пришлите план, размеры или фото помещения. Мы бесплатно подготовим планировку и покажем, из чего складывается стоимость.</p>
+              <a class="action-link" href="#booking" data-book="process">Получить проект и расчёт <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
+            </div>
+          </li>
+          <li class="process-card">
+            <figure class="process-media"><img src="site-assets/installation-detail.webp" width="720" height="480" loading="lazy" decoding="async" alt="Розетка на фартуке кухни и подсветка над рабочей зоной"></figure>
+            <div class="process-content">
+              <h3>Материалы и замер</h3>
+              <p>Согласуем фасады, столешницу и фурнитуру. На бесплатном контрольном замере Артём покажет образцы, сверит размеры, отметит на стенах места для розеток и привезёт подготовленный договор.</p>
+            </div>
+          </li>
+          <li class="process-card">
+            <figure class="process-media"><img src="site-assets/assembly-detail.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Готовая кухня с зелёными фасадами, витриной и подсветкой столешницы"></figure>
+            <div class="process-content">
+              <h3>Договор и монтаж</h3>
+              <p>Закрепим комплектацию, цену и срок в договоре. После аванса подготовим детали, доставим и установим кухню в согласованную дату.</p>
+            </div>
+          </li>
         </ol>
       </div>
     </section>
 
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
-        <figure class="about-photo"><img src="site-assets/artem.webp" loading="lazy" decoding="async" width="1100" height="825" alt="Артём Трофимов за столом с образцами фасадов и столешниц"></figure>
+        <figure class="about-photo"><img src="site-assets/founder-on-site.webp" loading="lazy" decoding="async" width="825" height="1100" alt="Артём Трофимов показывает установленную кухню"></figure>
         <div class="about-copy">
           <h2 id="about-title">За проект отвечает Артём Трофимов</h2>
           <p>Основатель студии начинал со сборки кухонь. При проектировании он учитывает бытовые детали и подсказывает, как разместить технику, чтобы дверцы и ящики открывались свободно.</p>
@@ -753,64 +1058,40 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </section>
 
-    <section class="section videos" id="videos" aria-labelledby="videos-title">
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="wrap">
-        <div class="video-intro">
+        <div class="review-heading">
           <div class="section-intro">
-            <h2 id="videos-title">Кухни вживую</h2>
-            <p>Посмотрите, как открываются ящики, выглядит подсветка и как кухня вписалась в помещение.</p>
+            <h2 id="reviews-title">Что говорят клиенты</h2>
+            <p>Видеоотзывы о кухнях после установки.</p>
           </div>
-          <div class="video-controls" aria-label="Прокрутка видео" hidden>
-            <button class="icon-btn" type="button" data-video-direction="-1" aria-controls="video-rail" aria-label="Предыдущий обзор"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
-            <button class="icon-btn" type="button" data-video-direction="1" aria-controls="video-rail" aria-label="Следующий обзор"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="review-controls" role="group" aria-label="Прокрутка отзывов" hidden>
+            <button class="icon-btn" type="button" data-review-direction="-1" aria-controls="review-rail" aria-label="Предыдущий отзыв"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <button class="icon-btn" type="button" data-review-direction="1" aria-controls="review-rail" aria-label="Следующий отзыв"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
         </div>
-        <div id="video-rail" class="video-rail" role="region" aria-label="Видеообзоры" tabindex="0">
-          <article class="video-card" data-video="attika">
- <div class="video-box">
-  <img src="site-assets/poster-attika.webp" width="360" height="640" alt="" loading="lazy" decoding="async">
-  <video data-src="site-assets/video-attika.mp4" width="288" height="512" controls playsinline preload="none" aria-label="Аттика с профилем Gola" hidden></video>
-  <button class="video-play" type="button" aria-label="Воспроизвести. Аттика с профилем Gola" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-  <p class="video-error" role="status" hidden>Не удалось воспроизвести. <a class="source-link" href="https://trofimoffmebel.ru/portfolio/attika-gola">Открыть проект</a></p>
- </div><h3>Аттика с профилем Gola</h3>
- <noscript><a class="source-link" href="https://trofimoffmebel.ru/portfolio/attika-gola">Открыть проект с видео</a></noscript>
-</article>
-<article class="video-card" data-video="style">
- <div class="video-box">
-  <img src="site-assets/poster-style.webp" width="360" height="640" alt="" loading="lazy" decoding="async">
-  <video data-src="site-assets/video-style.mp4" width="288" height="512" controls playsinline preload="none" aria-label="Стайл в двух оттенках" hidden></video>
-  <button class="video-play" type="button" aria-label="Воспроизвести. Стайл в двух оттенках" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-  <p class="video-error" role="status" hidden>Не удалось воспроизвести. <a class="source-link" href="https://trofimoffmebel.ru/portfolio/style1">Открыть проект</a></p>
- </div><h3>Стайл в двух оттенках</h3>
- <noscript><a class="source-link" href="https://trofimoffmebel.ru/portfolio/style1">Открыть проект с видео</a></noscript>
-</article>
-<article class="video-card" data-video="fidji">
- <div class="video-box">
-  <img src="site-assets/poster-fidji.webp" width="360" height="640" alt="" loading="lazy" decoding="async">
-  <video data-src="site-assets/video-fidji.mp4" width="288" height="512" controls playsinline preload="none" aria-label="Фиджи в декоре «Коста»" hidden></video>
-  <button class="video-play" type="button" aria-label="Воспроизвести. Фиджи в декоре «Коста»" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-  <p class="video-error" role="status" hidden>Не удалось воспроизвести. <a class="source-link" href="https://trofimoffmebel.ru/portfolio/fidji1">Открыть проект</a></p>
- </div><h3>Фиджи в декоре «Коста»</h3>
- <noscript><a class="source-link" href="https://trofimoffmebel.ru/portfolio/fidji1">Открыть проект с видео</a></noscript>
-</article>
-<article class="video-card" data-video="snow">
- <div class="video-box">
-  <img src="site-assets/poster-snow.webp" width="360" height="640" alt="" loading="lazy" decoding="async">
-  <video data-src="site-assets/video-snow.mp4" width="288" height="512" controls playsinline preload="none" aria-label="Стайл в белом цвете" hidden></video>
-  <button class="video-play" type="button" aria-label="Воспроизвести. Стайл в белом цвете" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-  <p class="video-error" role="status" hidden>Не удалось воспроизвести. <a class="source-link" href="https://trofimoffmebel.ru/portfolio/style5">Открыть проект</a></p>
- </div><h3>Стайл в белом цвете</h3>
- <noscript><a class="source-link" href="https://trofimoffmebel.ru/portfolio/style5">Открыть проект с видео</a></noscript>
-</article>
-<article class="video-card" data-video="vitrine">
- <div class="video-box">
-  <img src="site-assets/poster-vitrine.webp" width="360" height="640" alt="" loading="lazy" decoding="async">
-  <video data-src="site-assets/video-vitrine.mp4" width="288" height="512" controls playsinline preload="none" aria-label="Витрина с подсветкой" hidden></video>
-  <button class="video-play" type="button" aria-label="Воспроизвести. Витрина с подсветкой" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-  <p class="video-error" role="status" hidden>Не удалось воспроизвести. <a class="source-link" href="https://trofimoffmebel.ru/portfolio/style-fidji">Открыть проект</a></p>
- </div><h3>Витрина с подсветкой</h3>
- <noscript><a class="source-link" href="https://trofimoffmebel.ru/portfolio/style-fidji">Открыть проект с видео</a></noscript>
-</article>
+        <div id="review-rail" class="review-rail" role="region" aria-label="Видеоотзывы клиентов" tabindex="0">
+          <article class="review-card">
+            <a href="https://vkvideo.ru/video-229361926_456239148" data-review-video="site-assets/review-456239148.mp4" target="_blank" rel="noopener noreferrer">
+              <img src="site-assets/review-456239148.webp" width="480" height="852" loading="lazy" decoding="async" alt="">
+              <svg class="icon review-play" aria-hidden="true"><use href="#i-play"/></svg>
+              <span><span>Евгения о своей первой кухне</span> <small>0:58</small></span>
+            </a>
+          </article>
+          <article class="review-card">
+            <a href="https://vkvideo.ru/video-229361926_456239146" data-review-video="site-assets/review-456239146.mp4" target="_blank" rel="noopener noreferrer">
+              <img src="site-assets/review-456239146.webp" width="480" height="852" loading="lazy" decoding="async" alt="">
+              <svg class="icon review-play" aria-hidden="true"><use href="#i-play"/></svg>
+              <span><span>Как разместили духовку в углу</span> <small>1:14</small></span>
+            </a>
+          </article>
+          <article class="review-card">
+            <a href="https://vkvideo.ru/video-229361926_456239142" data-review-video="site-assets/review-456239142.mp4" target="_blank" rel="noopener noreferrer">
+              <img src="site-assets/review-456239142.webp" width="480" height="852" loading="lazy" decoding="async" alt="">
+              <svg class="icon review-play" aria-hidden="true"><use href="#i-play"/></svg>
+              <span><span>О хранении, технике и деталях</span> <small>1:11</small></span>
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -837,11 +1118,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     <section class="booking" id="booking" aria-labelledby="booking-title">
       <div class="wrap booking-inner">
-        <div><h2 id="booking-title">Получите бесплатный проект и расчёт</h2><p>Напишите в Telegram или MAX. Пришлите план, размеры или фото, чтобы мы смогли предложить планировку и рассчитать стоимость онлайн.</p></div>
-        <div class="booking-buttons">
-          <a class="btn light" href="https://t.me/TrofimoffMebelCRM_bot?start=webcatalog" data-channel="telegram" data-source="footer" target="_blank" rel="noopener noreferrer">Написать в Telegram <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
-          <a class="btn inverse" href="https://max.ru/id667003888215_bot?start=webcatalog" data-channel="max" data-source="footer" target="_blank" rel="noopener noreferrer">Написать в MAX <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
+        <div class="booking-copy">
+          <h2 id="booking-title">Бесплатный проект и расчёт</h2>
+          <p>Пришлите план, размеры или фото. Предложим планировку и рассчитаем стоимость для вашей кухни.</p>
+          <div class="booking-buttons">
+            <a class="btn light" href="https://t.me/TrofimoffMebelCRM_bot?start=webcatalog" data-channel="telegram" data-source="footer" target="_blank" rel="noopener noreferrer">Написать в Telegram <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
+            <a class="btn inverse" href="https://max.ru/id667003888215_bot?start=webcatalog" data-channel="max" data-source="footer" target="_blank" rel="noopener noreferrer">Написать в MAX <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
+          </div>
         </div>
+        <figure class="booking-visual">
+          <img src="site-assets/kitchen-detail.webp" srcset="site-assets/kitchen-detail-small.webp 660w, site-assets/kitchen-detail.webp 1200w" sizes="(max-width: 760px) 90vw, 48vw" width="1200" height="800" loading="lazy" decoding="async" alt="Ореховый фасад, светлая столешница и зелёные шкафы">
+          <figcaption>Визуализация интерьера</figcaption>
+        </figure>
       </div>
     </section>
   </main>
@@ -889,6 +1177,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h2 id="privacy-title">Политика конфиденциальности</h2>
       <p>Закладки сохраняются в этом браузере. Чтобы их удалить, нажмите на значок закладки в проекте повторно.</p>
       <p>Переписка ведётся в Telegram или MAX. Вы сами выбираете, какую информацию отправить для обсуждения проекта и расчёта.</p>
+    </div>
+  </dialog>
+  <dialog id="review-dialog" aria-labelledby="review-dialog-title">
+    <div class="review-dialog-inner">
+      <form method="dialog" class="dialog-close">
+        <button class="icon-btn" type="submit" aria-label="Закрыть видеоотзыв" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </form>
+      <h2 id="review-dialog-title">Видеоотзыв</h2>
+      <video id="review-player" class="review-player" controls playsinline preload="none"></video>
+      <a class="action-link" id="review-external" target="_blank" rel="noopener noreferrer">Открыть в VK Видео <svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a>
     </div>
   </dialog>
   <script>
@@ -1078,12 +1376,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
     }
 
-    const videos = document.querySelector('#video-rail');
-    const videoCards = [...videos.querySelectorAll('.video-card')];
-    const videoControls = document.querySelector('.video-controls');
-    const [prev, next] = videoControls.querySelectorAll('button');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
     if (!motion.matches && 'IntersectionObserver' in window) {
       const entrances = new IntersectionObserver((items, observer) => {
         for (const item of items) {
@@ -1091,59 +1384,55 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           item.target.classList.add('is-entering');
           observer.unobserve(item.target);
         }
-      }, {threshold: .24});
-      document.querySelectorAll('.section h2, .project-media, .about-photo, .booking h2')
+      }, {threshold: .2});
+      document.querySelectorAll('.section h2, .process-media, .about-photo, .booking-visual')
         .forEach((element) => entrances.observe(element));
     }
 
-    function videoArrowState() {
-      prev.disabled = videos.scrollLeft <= 2;
-      next.disabled = videos.scrollLeft + videos.clientWidth >= videos.scrollWidth - 2;
+    const reviewRail = document.querySelector('#review-rail');
+    const reviewControls = document.querySelector('.review-controls');
+    const [prevReview, nextReview] = reviewControls.querySelectorAll('button');
+    function updateReviewArrows() {
+      prevReview.disabled = reviewRail.scrollLeft <= 2;
+      nextReview.disabled = reviewRail.scrollLeft + reviewRail.clientWidth >= reviewRail.scrollWidth - 2;
     }
-    videoControls.hidden = false;
-    videoControls.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-video-direction]');
+    reviewControls.hidden = false;
+    reviewControls.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-review-direction]');
       if (!button) return;
-      const stride = videoCards[1].offsetLeft - videoCards[0].offsetLeft;
-      videos.scrollBy({ left: Number(button.dataset.videoDirection) * stride,
-        behavior: motion.matches ? 'instant' : 'smooth' });
+      const [first, second] = reviewRail.children;
+      const stride = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      reviewRail.scrollBy({left: Number(button.dataset.reviewDirection) * stride,
+        behavior: motion.matches ? 'instant' : 'smooth'});
     });
-    videos.addEventListener('scroll', videoArrowState, {passive: true});
-    new ResizeObserver(videoArrowState).observe(videos);
-    videoArrowState();
+    reviewRail.addEventListener('scroll', updateReviewArrows, {passive: true});
+    if ('ResizeObserver' in window) new ResizeObserver(updateReviewArrows).observe(reviewRail);
+    else window.addEventListener('resize', updateReviewArrows);
+    updateReviewArrows();
 
-    for (const card of videoCards) {
-      const video = card.querySelector('video');
-      const poster = card.querySelector('img');
-      const play = card.querySelector('.video-play');
-      const error = card.querySelector('.video-error');
-      play.hidden = false;
-      play.addEventListener('click', async () => {
-        error.hidden = true;
-        if (!video.src) video.src = video.dataset.src;
-        video.hidden = false;
-        poster.hidden = true;
-        play.hidden = true;
-        try {
-          await video.play();
-          video.focus({preventScroll: true});
-        } catch {
-          video.pause();
-          video.removeAttribute('src');
-          video.load();
-          video.hidden = true;
-          poster.hidden = false;
-          play.hidden = false;
-          error.hidden = false;
-          play.focus({preventScroll: true});
-        }
-      });
-      video.addEventListener('play', () => {
-        for (const other of videoCards) if (other !== card) other.querySelector('video').pause();
-        recordIntent('project_video_play', { project: card.dataset.video });
-      });
-    }
-
+    const reviewDialog = document.querySelector('#review-dialog');
+    const reviewPlayer = document.querySelector('#review-player');
+    const reviewExternal = document.querySelector('#review-external');
+    const reviewTitle = document.querySelector('#review-dialog-title');
+    reviewRail.addEventListener('click', (event) => {
+      const link = event.target.closest('[data-review-video]');
+      if (!link || !reviewDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      reviewTitle.textContent = link.querySelector('span span').textContent;
+      reviewExternal.href = link.href;
+      reviewPlayer.poster = link.querySelector('img').src;
+      reviewPlayer.src = link.dataset.reviewVideo;
+      reviewDialog.showModal();
+      reviewPlayer.play().catch(() => { /* The native Play control stays available if autoplay is blocked. */ });
+    });
+    reviewDialog.addEventListener('close', () => {
+      reviewPlayer.pause();
+      reviewPlayer.removeAttribute('src');
+      reviewPlayer.load();
+    });
+    reviewDialog.addEventListener('click', (event) => {
+      if (event.target === reviewDialog) reviewDialog.close();
+    });
   </script>
 </body>
 </html>
