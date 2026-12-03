@@ -734,37 +734,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .review-card a:hover .review-play { transform: translate(-50%, -50%) scale(1.06); }
     }
 
-    .interior { background: var(--paper); padding-bottom: clamp(42px, 7vw, 104px); }
-    .interior-sticky { position: relative; margin-inline: auto; }
-    .interior-frame {
-      position: relative; width: 100%; overflow: hidden; border-radius: var(--round);
-      background: var(--forest); isolation: isolate;
-      aspect-ratio: 2 / 1;
-    }
-    .interior-frame img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 28%;
-      transform: scale(var(--interior-scale, 1)); transform-origin: 50% 56%;
-    }
-    .interior-frame::after {
-      content: ""; z-index: 0; position: absolute; inset: 45% 0 0;
-      background: linear-gradient(transparent, #141b12bb); pointer-events: none;
-    }
-    .interior figcaption {
-      position: absolute; z-index: 1; bottom: clamp(14px, 2.8vw, 36px);
-      inset-inline: clamp(14px, 2.8vw, 36px);
-      display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
-      color: var(--white); gap: 5px 18px; font-size: .8125rem;
-    }
-    .interior figcaption strong { font: italic 400 clamp(1.38rem, 3.1vw, 2.75rem)/1.12 var(--serif); }
-    @media (min-width: 860px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
-      .interior.motion-ready .interior-track { min-height: min(108svh, 940px); }
-      .interior.motion-ready .interior-sticky { position: sticky; top: calc(var(--header) + 18px); }
-      .interior.motion-ready .interior-frame { height: min(68svh, 620px); }
-    }
-    @media (max-width: 760px) {
-      .interior-frame { aspect-ratio: 1.48; }
-    }
-
     .route-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
       align-items: start; gap: clamp(22px, 4vw, 58px); margin-top: clamp(23px, 4.2vw, 54px); }
     .route-scene { position: relative; }
@@ -792,6 +761,68 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .route-step:disabled .icon { display: none; }
     @media (max-width: 800px) {
       .route-layout { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+    }
+
+    .hero-take { position: relative; overflow: hidden; border-radius: 14px; background: #d7c8b3; }
+    .hero-take .hero-photo { aspect-ratio: 1.48; border-radius: 0; object-position: center; }
+    .hero-motion { display: none; position: absolute; inset: 0; pointer-events: none; }
+    .hero-motion > .hero-photo { width: 100%; height: 100%; }
+    .hero-live-layer { display: none; position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-take.is-live .hero-motion { display: block; transform-origin: 64% 55%; animation: kitchen-approach 4.6s cubic-bezier(.27, .12, .23, .98) both; }
+      .hero-live-layer { display: block; animation: kitchen-gesture 4.6s ease-in-out both; }
+      .hero-live-artem {
+        mask-image: radial-gradient(ellipse 13% 14% at 28% 45%, #000 35%, transparent 100%);
+        --gesture-x: -.49%; --gesture-y: -.68%; --gesture-turn: -1deg;
+        transform-origin: 24% 61%;
+      }
+      .hero-live-guest {
+        mask-image: radial-gradient(ellipse 19% 16% at 84% 66%, #000 32%, transparent 100%);
+        --gesture-x: .54%; --gesture-y: .91%; --gesture-turn: 1.2deg;
+        transform-origin: 73% 72%;
+      }
+      @keyframes kitchen-approach { from { transform: scale(1); } to { transform: scale(1.09); } }
+      @keyframes kitchen-gesture {
+        0%, 100% { transform: none; }
+        43% { transform: translate(var(--gesture-x), var(--gesture-y)) rotate(var(--gesture-turn)); }
+        72% { transform: translateY(calc(var(--gesture-y) * -.38)); }
+      }
+    }
+
+    .wheel-ready .review-rail {
+      position: relative; display: block; height: clamp(275px, 33vw, 430px); overflow: clip;
+      padding: 0; scroll-snap-type: none; touch-action: pan-y; cursor: grab; user-select: none;
+      --wheel-spread: 91%; isolation: isolate; border-radius: 15px;
+      background: radial-gradient(ellipse at 50% 46%, #ffffff12, transparent 70%);
+    }
+    .wheel-ready .review-rail::before {
+      content: ""; position: absolute; inset: 51% 6% 6%;
+      border: 1px solid #e4eed03b; border-radius: 50%; pointer-events: none;
+    }
+    .wheel-ready .review-rail.is-dragging, .wheel-ready .review-rail.is-dragging a { cursor: grabbing; }
+    .wheel-ready .review-card {
+      position: absolute; left: 50%; top: 48%; width: min(41%, 506px);
+      z-index: var(--wheel-stack, 0); opacity: var(--wheel-opacity, 1);
+      transform: translate(calc(-50% + var(--wheel-x, 0) * var(--wheel-spread)), -50%)
+        translateY(var(--wheel-y, 0px)) rotate(var(--wheel-tilt, 0deg)) scale(var(--wheel-size, 1));
+    }
+    .wheel-ready .review-card a {
+      min-height: 0; aspect-ratio: 1.48; border: 1px solid #f5eadd56;
+      box-shadow: 0 16px 36px #10171090;
+    }
+    .wheel-ready .review-card:not(.is-current) :is(.review-play, a > span) { visibility: hidden; }
+    .wheel-ready .review-card:not(.is-current) a { cursor: grab; }
+    .wheel-ready .review-card img { object-position: center 45%; }
+    .wheel-ready .review-controls { align-items: center; }
+    .review-wheel-hint { display: none; }
+    .wheel-ready .review-wheel-hint { display: inline; }
+    .review-position { min-width: 46px; text-align: center; color: #e0e6d9; font-size: .85rem; font-variant-numeric: tabular-nums; }
+    @media (max-width: 760px) {
+      .wheel-ready .review-rail { --wheel-spread: 65%; }
+      .wheel-ready .review-card { width: min(67%, 360px); }
+      .wheel-ready .review-card a { aspect-ratio: 1.05; }
+      .wheel-ready .review-card a > span { position: relative; font-size: .875rem; gap: 5px; }
     }
   </style>
   <!-- Lora font license
@@ -943,22 +974,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <p class="hero-note">Кухни из наличия можем установить за 7 дней. Срок уточним при расчёте.</p>
         </div>
         <figure class="hero-figure">
-          <img class="hero-photo" src="site-assets/founder-hero.webp" srcset="site-assets/founder-hero-small.webp 800w, site-assets/founder-hero.webp 1536w" sizes="(max-width: 760px) 94vw, 58vw" width="1536" height="1024" fetchpriority="high" alt="Артём Трофимов и модель на кухне с ореховыми фасадами. Визуализация для макета.">
+          <div class="hero-take">
+            <img class="hero-photo" src="site-assets/v2-hero-live.webp" srcset="site-assets/v2-hero-live-small.webp 830w, site-assets/v2-hero-live.webp 1536w" sizes="(max-width: 760px) 94vw, 58vw" width="1536" height="1024" fetchpriority="high" alt="Визуализация. Артём Трофимов у духовки и девушка у мойки на кухне.">
+            <div class="hero-motion" aria-hidden="true">
+              <img class="hero-photo" src="site-assets/v2-hero-live.webp" srcset="site-assets/v2-hero-live-small.webp 830w, site-assets/v2-hero-live.webp 1536w" sizes="(max-width: 760px) 94vw, 58vw" width="1536" height="1024" alt="">
+              <img class="hero-live-layer hero-live-artem" src="site-assets/v2-hero-live.webp" srcset="site-assets/v2-hero-live-small.webp 830w, site-assets/v2-hero-live.webp 1536w" sizes="(max-width: 760px) 94vw, 58vw" width="1536" height="1024" alt="">
+              <img class="hero-live-layer hero-live-guest" src="site-assets/v2-hero-live.webp" srcset="site-assets/v2-hero-live-small.webp 830w, site-assets/v2-hero-live.webp 1536w" sizes="(max-width: 760px) 94vw, 58vw" width="1536" height="1024" alt="">
+            </div>
+          </div>
           <figcaption class="hero-caption"><span>Артём Трофимов · основатель студии</span><span>Визуализация для макета</span></figcaption>
         </figure>
       </div>
     </section>
-
-    <div class="interior">
-      <div class="wrap interior-track">
-        <figure class="interior-sticky">
-          <div class="interior-frame">
-            <img src="site-assets/v2-interior.webp" srcset="site-assets/v2-interior-small.webp 680w, site-assets/v2-interior.webp 1536w" sizes="92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Вид из дверного проёма на кухню с ореховым островом и зелёными шкафами">
-          </div>
-          <figcaption><strong>Войдите на кухню</strong><span>Визуализация интерьера</span></figcaption>
-        </figure>
-      </div>
-    </div>
 
     <section class="section portfolio" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
@@ -1154,10 +1181,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="review-heading">
           <div class="section-intro">
             <h2 id="reviews-title">Что говорят клиенты</h2>
-            <p>Видеоотзывы о кухнях после установки.</p>
+            <p>Видеоотзывы о кухнях после установки. <span class="review-wheel-hint">Потяните карточки или используйте стрелки.</span></p>
           </div>
-          <div class="review-controls" role="group" aria-label="Прокрутка отзывов" hidden>
+          <div class="review-controls" role="group" aria-label="Поворот колеса отзывов" hidden>
             <button class="icon-btn" type="button" data-review-direction="-1" aria-controls="review-rail" aria-label="Предыдущий отзыв"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <span class="review-position" role="status">1 / 3</span>
             <button class="icon-btn" type="button" data-review-direction="1" aria-controls="review-rail" aria-label="Следующий отзыв"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
         </div>
@@ -1469,36 +1497,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-
-    const interior = document.querySelector('.interior');
-    const interiorFigure = interior.querySelector('.interior-sticky');
-    const interiorTrack = interior.querySelector('.interior-track');
-    const pinnedInterior = window.matchMedia('(min-width: 860px) and (min-height: 580px)');
-    let interiorFrame = 0;
-    function drawInterior() {
-      interiorFrame = 0;
-      if (motion.matches) {
-        interior.classList.remove('motion-ready');
-        interior.style.removeProperty('--interior-scale');
-        return;
-      }
-      interior.classList.add('motion-ready');
-      const track = interiorTrack.getBoundingClientRect();
-      if (track.bottom < 0 || track.top > window.innerHeight) return;
-      const progress = pinnedInterior.matches
-        ? (interiorFigure.getBoundingClientRect().top - track.top) / (track.height - interiorFigure.offsetHeight)
-        : (window.innerHeight * .81 - track.top) / (window.innerHeight * .62);
-      const zoom = Math.max(0, Math.min(1, progress));
-      interior.style.setProperty('--interior-scale', (1 + zoom * (pinnedInterior.matches ? .52 : .29)).toFixed(3));
+    const heroTake = document.querySelector('.hero-take');
+    if (!motion.matches) {
+      heroTake.querySelector('.hero-photo').decode().then(() => {
+        if (!motion.matches) heroTake.classList.add('is-live');
+      }).catch(() => { /* Keep the browser's static image fallback. */ });
     }
 
-    function requestInteriorFrame() {
-      if (!interiorFrame) interiorFrame = requestAnimationFrame(drawInterior);
-    }
-    window.addEventListener('scroll', requestInteriorFrame, {passive: true});
-    window.addEventListener('resize', requestInteriorFrame);
-    motion.addEventListener('change', requestInteriorFrame);
-    requestInteriorFrame();
 
     const routeScene = document.querySelector('.route-scene');
     const routePath = routeScene.querySelector('.route-line');
@@ -1623,24 +1628,122 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     const reviewRail = document.querySelector('#review-rail');
     const reviewControls = document.querySelector('.review-controls');
-    const [prevReview, nextReview] = reviewControls.querySelectorAll('button');
-    function updateReviewArrows() {
-      prevReview.disabled = reviewRail.scrollLeft <= 2;
-      nextReview.disabled = reviewRail.scrollLeft + reviewRail.clientWidth >= reviewRail.scrollWidth - 2;
+    const reviewCards = [...reviewRail.querySelectorAll('.review-card')];
+    const reviewPosition = reviewControls.querySelector('.review-position');
+    const reviewCount = reviewCards.length;
+    let wheelTurn = 0;
+    let wheelTarget = 0;
+    let wheelFrame = 0;
+    let wheelDrag;
+    let draggedAt = -Infinity;
+    let scrolledAt = -Infinity;
+
+    function drawWheel(turn) {
+      wheelTurn = turn;
+      reviewCards.forEach((card, index) => {
+        const angle = (index - turn) * 2 * Math.PI / reviewCount;
+        const depth = (1 + Math.cos(angle)) / 2;
+        card.style.setProperty('--wheel-x', Math.sin(angle).toFixed(4));
+        card.style.setProperty('--wheel-y', (24 * (1 - depth)).toFixed(2) + 'px');
+        card.style.setProperty('--wheel-size', (.71 + .29 * depth).toFixed(3));
+        card.style.setProperty('--wheel-tilt', (Math.sin(angle) * 8).toFixed(2) + 'deg');
+        card.style.setProperty('--wheel-opacity', (.48 + .52 * depth).toFixed(3));
+        card.style.setProperty('--wheel-stack', String(Math.round(depth * 100)));
+      });
     }
+
+    function turnWheel(target) {
+      window.cancelAnimationFrame(wheelFrame);
+      const old = wheelTurn;
+      wheelTarget = target;
+      const active = ((target % reviewCount) + reviewCount) % reviewCount;
+      reviewPosition.textContent = (active + 1) + ' / ' + reviewCount;
+      reviewCards.forEach((card, index) => {
+        card.classList.toggle('is-current', index === active);
+        const link = card.querySelector('a');
+        link.tabIndex = index === active ? 0 : -1;
+        if (index === active) link.removeAttribute('aria-hidden');
+        else link.setAttribute('aria-hidden', 'true');
+      });
+      if (motion.matches || Math.abs(target - old) < .001) {
+        drawWheel(target);
+        return;
+      }
+      const start = performance.now();
+      function tick(now) {
+        const progress = Math.min(1, (now - start) / 480);
+        drawWheel(old + (target - old) * (1 - (1 - progress) ** 3));
+        if (progress < 1) wheelFrame = requestAnimationFrame(tick);
+      }
+      wheelFrame = requestAnimationFrame(tick);
+    }
+
+    reviewRail.closest('.reviews').classList.add('wheel-ready');
     reviewControls.hidden = false;
+    turnWheel(0);
+    motion.addEventListener('change', () => { if (motion.matches) turnWheel(wheelTarget); });
     reviewControls.addEventListener('click', (event) => {
       const button = event.target.closest('[data-review-direction]');
-      if (!button) return;
-      const [first, second] = reviewRail.children;
-      const stride = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-      reviewRail.scrollBy({left: Number(button.dataset.reviewDirection) * stride,
-        behavior: motion.matches ? 'instant' : 'smooth'});
+      if (button) turnWheel(wheelTarget + Number(button.dataset.reviewDirection));
     });
-    reviewRail.addEventListener('scroll', updateReviewArrows, {passive: true});
-    if ('ResizeObserver' in window) new ResizeObserver(updateReviewArrows).observe(reviewRail);
-    else window.addEventListener('resize', updateReviewArrows);
-    updateReviewArrows();
+    reviewRail.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      if (reviewRail.contains(document.activeElement)) reviewRail.focus({preventScroll: true});
+      turnWheel(wheelTarget + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    reviewRail.addEventListener('dragstart', (event) => event.preventDefault());
+    reviewRail.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      wheelDrag = {id: event.pointerId, x: event.clientX, y: event.clientY,
+        start: wheelTurn, stepWidth: Math.min(320, reviewRail.clientWidth * .66), active: false};
+    });
+    reviewRail.addEventListener('pointermove', (event) => {
+      if (!wheelDrag || wheelDrag.id !== event.pointerId) return;
+      const dx = event.clientX - wheelDrag.x;
+      if (!wheelDrag.active) {
+        if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(event.clientY - wheelDrag.y)) return;
+        cancelAnimationFrame(wheelFrame);
+        wheelDrag.start = wheelTurn;
+        wheelDrag.active = true;
+        reviewRail.setPointerCapture(event.pointerId);
+        reviewRail.classList.add('is-dragging');
+        reviewRail.focus({preventScroll: true});
+      }
+      if (!motion.matches) drawWheel(wheelDrag.start - dx / wheelDrag.stepWidth);
+    });
+    function finishWheelDrag(event) {
+      if (!wheelDrag || wheelDrag.id !== event.pointerId) return;
+      const drag = wheelDrag;
+      wheelDrag = undefined;
+      if (!drag.active) return;
+      draggedAt = performance.now();
+      reviewRail.classList.remove('is-dragging');
+      const dx = event.clientX - drag.x;
+      if (event.type !== 'pointerup' || Math.abs(dx) < 27) {
+        turnWheel(wheelTarget);
+        return;
+      }
+      const offset = Math.max(1, Math.round(Math.abs(dx) / drag.stepWidth));
+      turnWheel(wheelTarget - Math.sign(dx) * offset);
+    }
+    reviewRail.addEventListener('pointerup', finishWheelDrag);
+    reviewRail.addEventListener('pointercancel', finishWheelDrag);
+    reviewRail.addEventListener('lostpointercapture', (event) => {
+      if (event.target === reviewRail) finishWheelDrag(event);
+    });
+    reviewRail.addEventListener('pointerleave', (event) => {
+      if (wheelDrag && !wheelDrag.active) finishWheelDrag(event);
+    });
+    reviewRail.addEventListener('wheel', (event) => {
+      const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      if (!horizontal && !event.shiftKey && document.activeElement !== reviewRail) return;
+      event.preventDefault();
+      const delta = horizontal ? event.deltaX : event.deltaY;
+      if (!delta || performance.now() - scrolledAt < 420) return;
+      scrolledAt = performance.now();
+      turnWheel(wheelTarget + Math.sign(delta));
+    }, {passive: false});
 
     const reviewDialog = document.querySelector('#review-dialog');
     const reviewPlayer = document.querySelector('#review-player');
@@ -1650,6 +1753,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const link = event.target.closest('[data-review-video]');
       if (!link || !reviewDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      if (performance.now() - draggedAt < 140) return;
+      const card = link.closest('.review-card');
+      if (!card.classList.contains('is-current')) {
+        const index = reviewCards.indexOf(card);
+        const forward = ((index - wheelTarget) % reviewCount + reviewCount) % reviewCount;
+        turnWheel(wheelTarget + (forward <= reviewCount / 2 ? forward : forward - reviewCount));
+        link.focus({preventScroll: true});
+        return;
+      }
       reviewTitle.textContent = link.querySelector('span span').textContent;
       reviewExternal.href = link.href;
       reviewPlayer.poster = link.querySelector('img').src;
