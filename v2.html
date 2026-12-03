@@ -763,33 +763,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .route-layout { grid-template-columns: minmax(0, 1fr); gap: 17px; }
     }
 
-    .hero-take { position: relative; overflow: hidden; border-radius: 14px; background: #d7c8b3; }
-    .hero-take .hero-photo { aspect-ratio: 1.48; border-radius: 0; object-position: center; }
-    .hero-motion { display: none; position: absolute; inset: 0; pointer-events: none; }
-    .hero-motion > .hero-photo { width: 100%; height: 100%; }
-    .hero-live-layer { display: none; position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center; }
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-take.is-live .hero-motion { display: block; transform-origin: 64% 55%; animation: kitchen-approach 4.6s cubic-bezier(.27, .12, .23, .98) both; }
-      .hero-live-layer { display: block; animation: kitchen-gesture 4.6s ease-in-out both; }
-      .hero-live-artem {
-        mask-image: radial-gradient(ellipse 13% 14% at 28% 45%, #000 35%, transparent 100%);
-        --gesture-x: -.49%; --gesture-y: -.68%; --gesture-turn: -1deg;
-        transform-origin: 24% 61%;
-      }
-      .hero-live-guest {
-        mask-image: radial-gradient(ellipse 19% 16% at 84% 66%, #000 32%, transparent 100%);
-        --gesture-x: .54%; --gesture-y: .91%; --gesture-turn: 1.2deg;
-        transform-origin: 73% 72%;
-      }
-      @keyframes kitchen-approach { from { transform: scale(1); } to { transform: scale(1.09); } }
-      @keyframes kitchen-gesture {
-        0%, 100% { transform: none; }
-        43% { transform: translate(var(--gesture-x), var(--gesture-y)) rotate(var(--gesture-turn)); }
-        72% { transform: translateY(calc(var(--gesture-y) * -.38)); }
-      }
-    }
-
     .wheel-ready .review-rail {
       position: relative; display: block; height: clamp(275px, 33vw, 430px); overflow: clip;
       padding: 0; scroll-snap-type: none; touch-action: pan-y; cursor: grab; user-select: none;
@@ -823,6 +796,57 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .wheel-ready .review-card { width: min(67%, 360px); }
       .wheel-ready .review-card a { aspect-ratio: 1.05; }
       .wheel-ready .review-card a > span { position: relative; font-size: .875rem; gap: 5px; }
+    }
+
+    .opening { color: #fbf8ef; background: var(--forest); }
+    .opening-sticky {
+      position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto;
+      max-width: 1440px; margin-inline: auto; overflow: clip; background: #22281c;
+    }
+    .opening-screen { position: relative; overflow: hidden; aspect-ratio: 2 / 1; background: #211b13; }
+    .opening-screen :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: center 26%; }
+    .opening-screen video { position: absolute; inset: 0; visibility: hidden; }
+    .opening.has-frame video { visibility: visible; }
+    .opening-bar {
+      display: flex; min-height: 50px; justify-content: space-between; align-items: center;
+      gap: 7px 18px; padding: 5px var(--margin); background: var(--forest);
+    }
+    .opening-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px;
+      color: #e2e8d9; font-size: .79rem; }
+    .opening-cue { color: #fff9ec; }
+    .opening-skip { display: inline-flex; min-height: 44px; align-items: center; gap: 7px;
+      font-size: .875rem; font-weight: 750; line-height: 1.25; }
+    .opening-skip .icon { width: 17px; height: 17px; }
+    .opening-skip:hover { text-decoration: underline; text-underline-offset: .23em; }
+    .opening :focus-visible { outline-color: #fff3da; outline-offset: 3px; }
+    .opening-progress {
+      position: absolute; inset: auto 0 0; height: 2px; background: #e8cb9f;
+      transform-origin: left center; transform: scaleX(var(--opening-progress, 0));
+      pointer-events: none;
+    }
+    @media (max-width: 700px) {
+      .opening-screen { aspect-ratio: 1.49; }
+      .opening-screen :is(img, video) { object-position: center; }
+      .opening-meta { font-size: .745rem; gap: 3px 12px; }
+      .opening-skip { font-size: .78rem; min-width: max-content; }
+      .opening-bar { min-height: 54px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .opening.is-scrollable::after { content: ""; display: block; height: clamp(330px, 69svh, 640px); }
+      .opening.is-scrollable .opening-sticky { position: sticky; top: var(--header); }
+      .opening.is-scrollable .opening-screen { height: min(74svh, 670px); aspect-ratio: auto; }
+      @media (max-width: 700px) {
+        .opening.is-scrollable::after { height: clamp(285px, 53svh, 460px); }
+        .opening.is-scrollable .opening-screen { height: min(72svh, 610px); aspect-ratio: auto; }
+        .opening.is-scrollable .opening-screen::before {
+          content: ""; position: absolute; inset: -26px; pointer-events: none;
+          background: linear-gradient(#1b2017c7, #20271be6), url(site-assets/v2-doorway-poster.webp) center / cover;
+          filter: blur(20px);
+        }
+        .opening.is-scrollable .opening-screen :is(img, video) {
+          position: absolute; inset: 0; object-fit: contain; object-position: center 45%;
+        }
+      }
     }
   </style>
   <!-- Lora font license
@@ -960,6 +984,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </nav>
   </header>
 
+  <section class="opening" aria-label="Вступительная сцена">
+    <div class="opening-sticky">
+      <div class="opening-screen">
+        <img src="site-assets/v2-doorway-poster.webp" width="1280" height="852" fetchpriority="high" alt="Вид из дверного проёма на Артёма у духовки и девушку у кухонной мойки">
+        <video playsinline muted preload="none" aria-hidden="true" data-src="site-assets/v2-doorway-motion.mp4"></video>
+      </div>
+      <div class="opening-bar">
+        <div class="opening-meta">
+          <span>Визуализация интерьера</span>
+          <span class="opening-cue" hidden>Листайте, чтобы войти <span aria-hidden="true">↓</span></span>
+        </div>
+        <a class="opening-skip" href="#main">К главной странице <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <span class="opening-progress" aria-hidden="true"></span>
+    </div>
+  </section>
+
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="main-title">
       <div class="wrap hero-grid">
@@ -974,14 +1015,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <p class="hero-note">Кухни из наличия можем установить за 7 дней. Срок уточним при расчёте.</p>
         </div>
         <figure class="hero-figure">
-          <div class="hero-take">
-            <img class="hero-photo" src="site-assets/v2-hero-live.webp" srcset="site-assets/v2-hero-live-small.webp 830w, site-assets/v2-hero-live.webp 1536w" sizes="(max-width: 760px) 94vw, 58vw" width="1536" height="1024" fetchpriority="high" alt="Визуализация. Артём Трофимов у духовки и девушка у мойки на кухне.">
-            <div class="hero-motion" aria-hidden="true">
-              <img class="hero-photo" src="site-assets/v2-hero-live.webp" srcset="site-assets/v2-hero-live-small.webp 830w, site-assets/v2-hero-live.webp 1536w" sizes="(max-width: 760px) 94vw, 58vw" width="1536" height="1024" alt="">
-              <img class="hero-live-layer hero-live-artem" src="site-assets/v2-hero-live.webp" srcset="site-assets/v2-hero-live-small.webp 830w, site-assets/v2-hero-live.webp 1536w" sizes="(max-width: 760px) 94vw, 58vw" width="1536" height="1024" alt="">
-              <img class="hero-live-layer hero-live-guest" src="site-assets/v2-hero-live.webp" srcset="site-assets/v2-hero-live-small.webp 830w, site-assets/v2-hero-live.webp 1536w" sizes="(max-width: 760px) 94vw, 58vw" width="1536" height="1024" alt="">
-            </div>
-          </div>
+          <img class="hero-photo" src="site-assets/founder-hero.webp" srcset="site-assets/founder-hero-small.webp 800w, site-assets/founder-hero.webp 1536w" sizes="(max-width: 760px) 94vw, 58vw" width="1536" height="1024" fetchpriority="high" alt="Артём Трофимов и модель на кухне с ореховыми фасадами. Визуализация для макета.">
           <figcaption class="hero-caption"><span>Артём Трофимов · основатель студии</span><span>Визуализация для макета</span></figcaption>
         </figure>
       </div>
@@ -1497,12 +1531,60 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const heroTake = document.querySelector('.hero-take');
-    if (!motion.matches) {
-      heroTake.querySelector('.hero-photo').decode().then(() => {
-        if (!motion.matches) heroTake.classList.add('is-live');
-      }).catch(() => { /* Keep the browser's static image fallback. */ });
+    const opening = document.querySelector('.opening');
+    const openingPanel = opening.querySelector('.opening-sticky');
+    const openingFilm = opening.querySelector('video');
+    const openingCue = opening.querySelector('.opening-cue');
+    let openingFrame = 0;
+    let desiredTime = 0;
+    function seekOpening() {
+      if (openingFilm.readyState < 1 || openingFilm.seeking) return;
+      if (Math.abs(openingFilm.currentTime - desiredTime) > .026) openingFilm.currentTime = desiredTime;
     }
+    function drawOpening() {
+      openingFrame = 0;
+      if (!opening.classList.contains('is-scrollable')) return;
+      const bounds = opening.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top > window.innerHeight) return;
+      const distance = opening.offsetHeight - openingPanel.offsetHeight;
+      if (distance <= 0) return;
+      const headerEdge = header.offsetHeight;
+      const progress = Math.max(0, Math.min(1, (headerEdge - bounds.top) / distance));
+      opening.style.setProperty('--opening-progress', progress.toFixed(3));
+      if (!Number.isFinite(openingFilm.duration)) return;
+      desiredTime = progress * Math.max(0, openingFilm.duration - .045);
+      seekOpening();
+    }
+    function scheduleOpening() {
+      if (!openingFrame) openingFrame = requestAnimationFrame(drawOpening);
+    }
+    function configureOpening() {
+      const enabled = !motion.matches && openingFilm.canPlayType('video/mp4') !== '';
+      opening.classList.toggle('is-scrollable', enabled);
+      openingCue.hidden = !enabled;
+      if (enabled && !openingFilm.getAttribute('src')) {
+        openingFilm.preload = 'auto';
+        openingFilm.src = openingFilm.dataset.src;
+      }
+      scheduleOpening();
+    }
+    openingFilm.addEventListener('loadedmetadata', scheduleOpening);
+    openingFilm.addEventListener('loadeddata', () => {
+      if (!motion.matches) opening.classList.add('has-frame');
+    });
+    openingFilm.addEventListener('seeked', seekOpening);
+    openingFilm.addEventListener('error', () => {
+      opening.classList.remove('is-scrollable', 'has-frame');
+      openingCue.hidden = true;
+    });
+    window.addEventListener('scroll', scheduleOpening, {passive: true});
+    window.addEventListener('resize', scheduleOpening);
+    motion.addEventListener('change', () => {
+      if (motion.matches) opening.classList.remove('has-frame');
+      else if (openingFilm.readyState >= 2) opening.classList.add('has-frame');
+      configureOpening();
+    });
+    configureOpening();
 
 
     const routeScene = document.querySelector('.route-scene');
