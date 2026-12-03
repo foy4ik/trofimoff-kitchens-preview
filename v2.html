@@ -800,16 +800,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     .opening { color: #fbf8ef; background: var(--forest); }
     .opening-sticky {
-      position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto;
-      max-width: 1440px; margin-inline: auto; overflow: clip; background: #22281c;
+      position: relative; width: 100%; height: calc(100svh - var(--header));
+      height: calc(100dvh - var(--header)); min-height: 210px; overflow: clip; background: #22281c;
     }
-    .opening-screen { position: relative; overflow: hidden; aspect-ratio: 2 / 1; background: #211b13; }
-    .opening-screen :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: center 26%; }
+    .opening-screen { position: absolute; inset: 0; overflow: hidden; background: #211b13; }
+    .opening-screen picture { position: absolute; inset: 0; }
+    .opening-screen :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
     .opening-screen video { position: absolute; inset: 0; visibility: hidden; }
     .opening.has-frame video { visibility: visible; }
     .opening-bar {
-      display: flex; min-height: 50px; justify-content: space-between; align-items: center;
-      gap: 7px 18px; padding: 5px var(--margin); background: var(--forest);
+      position: absolute; inset: auto 0 0; display: flex; min-height: 58px;
+      justify-content: space-between; align-items: center; gap: 7px 18px;
+      padding: 18px var(--margin) max(10px, env(safe-area-inset-bottom));
+      background: linear-gradient(transparent, #141b12e8); text-shadow: 0 1px 5px #10160d;
     }
     .opening-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px;
       color: #e2e8d9; font-size: .79rem; }
@@ -825,27 +828,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       pointer-events: none;
     }
     @media (max-width: 700px) {
-      .opening-screen { aspect-ratio: 1.49; }
-      .opening-screen :is(img, video) { object-position: center; }
       .opening-meta { font-size: .745rem; gap: 3px 12px; }
       .opening-skip { font-size: .78rem; min-width: max-content; }
-      .opening-bar { min-height: 54px; }
     }
     @media (prefers-reduced-motion: no-preference) {
       .opening.is-scrollable::after { content: ""; display: block; height: clamp(330px, 69svh, 640px); }
       .opening.is-scrollable .opening-sticky { position: sticky; top: var(--header); }
-      .opening.is-scrollable .opening-screen { height: min(74svh, 670px); aspect-ratio: auto; }
       @media (max-width: 700px) {
         .opening.is-scrollable::after { height: clamp(285px, 53svh, 460px); }
-        .opening.is-scrollable .opening-screen { height: min(72svh, 610px); aspect-ratio: auto; }
-        .opening.is-scrollable .opening-screen::before {
-          content: ""; position: absolute; inset: -26px; pointer-events: none;
-          background: linear-gradient(#1b2017c7, #20271be6), url(site-assets/v2-doorway-poster.webp) center / cover;
-          filter: blur(20px);
-        }
-        .opening.is-scrollable .opening-screen :is(img, video) {
-          position: absolute; inset: 0; object-fit: contain; object-position: center 45%;
-        }
       }
     }
   </style>
@@ -987,8 +977,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <section class="opening" aria-label="Вступительная сцена">
     <div class="opening-sticky">
       <div class="opening-screen">
-        <img src="site-assets/v2-doorway-poster.webp" width="1280" height="852" fetchpriority="high" alt="Вид из дверного проёма на Артёма у духовки и девушку у кухонной мойки">
-        <video playsinline muted preload="none" aria-hidden="true" data-src="site-assets/v2-doorway-motion.mp4"></video>
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="site-assets/v2-doorway-portrait.webp">
+          <source media="(max-aspect-ratio: 3/2)" srcset="site-assets/v2-doorway-poster.webp">
+          <img src="site-assets/v2-doorway-wide.webp" width="1600" height="833" fetchpriority="high" alt="Вид из дверного проёма на кухню, где Артём стоит у духовки, а девушка — у мойки">
+        </picture>
+        <video playsinline muted preload="none" aria-hidden="true"
+          data-wide="site-assets/v2-doorway-wide.mp4" data-normal="site-assets/v2-doorway-motion.mp4"
+          data-portrait="site-assets/v2-doorway-portrait.mp4"></video>
       </div>
       <div class="opening-bar">
         <div class="opening-meta">
@@ -1535,6 +1531,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const openingPanel = opening.querySelector('.opening-sticky');
     const openingFilm = opening.querySelector('video');
     const openingCue = opening.querySelector('.opening-cue');
+    const portraitOpening = window.matchMedia('(max-aspect-ratio: 4/5)');
+    const normalOpening = window.matchMedia('(max-aspect-ratio: 3/2)');
     let openingFrame = 0;
     let desiredTime = 0;
     function seekOpening() {
@@ -1562,9 +1560,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const enabled = !motion.matches && openingFilm.canPlayType('video/mp4') !== '';
       opening.classList.toggle('is-scrollable', enabled);
       openingCue.hidden = !enabled;
-      if (enabled && !openingFilm.getAttribute('src')) {
-        openingFilm.preload = 'auto';
-        openingFilm.src = openingFilm.dataset.src;
+      if (enabled) {
+        const format = portraitOpening.matches ? 'portrait' : normalOpening.matches ? 'normal' : 'wide';
+        const source = openingFilm.dataset[format];
+        if (openingFilm.getAttribute('src') !== source) {
+          opening.classList.remove('has-frame');
+          openingFilm.preload = 'auto';
+          openingFilm.src = source;
+        }
       }
       scheduleOpening();
     }
@@ -1579,6 +1582,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
     window.addEventListener('scroll', scheduleOpening, {passive: true});
     window.addEventListener('resize', scheduleOpening);
+    portraitOpening.addEventListener('change', configureOpening);
+    normalOpening.addEventListener('change', configureOpening);
     motion.addEventListener('change', () => {
       if (motion.matches) opening.classList.remove('has-frame');
       else if (openingFilm.readyState >= 2) opening.classList.add('has-frame');
