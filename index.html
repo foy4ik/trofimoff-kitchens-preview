@@ -595,6 +595,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .faq { background: #fbf9f4; }
     .questions details, .questions details:last-child { background: #f1ede2; border: 0; border-radius: 8px; padding-inline: 16px; }
     .questions details + details { margin-top: 8px; }
+
+    .faq-answer { overflow: clip; }
+    @media (prefers-reduced-motion: no-preference) {
+      .questions summary .icon { transition: transform .24s var(--motion); }
+      .questions details.faq-closing > summary .icon { transform: none; }
+    }
+
     .booking { background: var(--forest); }
     .footer { background: var(--paper); }
 
@@ -1100,17 +1107,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="wrap faq-grid">
         <h2 id="faq-title">Что важно до заказа кухни</h2>
         <div class="questions">
-          <details><summary>Когда лучше обращаться, если ремонт ещё идёт? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Прислать план можно до отделки. Тогда обсудим расположение техники, розеток и воды. Контрольный замер согласуем после утверждения проекта и расчёта.</p></details>
-          <details><summary>Что подготовить к разговору? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Для бесплатного проекта подойдёт план квартиры, примерные размеры или фото помещения. Если техника уже выбрана, пришлите её размеры или модели.</p></details>
-          <details><summary>Что влияет на мой расчёт? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Планировка, размеры, выбор фасадов, столешницы и наполнение шкафов. В смете вы увидите, какие материалы и работы мы учли.</p></details>
-          <details><summary>Можно заказать кухню как на фото? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Выберите работу в портфолио, пришлите ссылку или название. Обсудим нужные вам детали и адаптируем проект к вашей планировке.</p></details>
+          <details><summary>Когда лучше обращаться, если ремонт ещё идёт? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Прислать план можно до отделки. Тогда обсудим расположение техники, розеток и воды. Контрольный замер согласуем после утверждения проекта и расчёта.</p></div></details>
+          <details><summary>Что подготовить к разговору? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Для бесплатного проекта подойдёт план квартиры, примерные размеры или фото помещения. Если техника уже выбрана, пришлите её размеры или модели.</p></div></details>
+          <details><summary>Что влияет на мой расчёт? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Планировка, размеры, выбор фасадов, столешницы и наполнение шкафов. В смете вы увидите, какие материалы и работы мы учли.</p></div></details>
+          <details><summary>Можно заказать кухню как на фото? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="faq-answer"><p>Выберите работу в портфолио, пришлите ссылку или название. Обсудим нужные вам детали и адаптируем проект к вашей планировке.</p></div></details>
           <details>
             <summary>Сколько стоит выезд на замер? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>После согласования проекта и расчёта контрольный замер перед договором бесплатный. Отдельный выезд до проекта в Екатеринбурге стоит 2 000 ₽. За городом ориентир 3 000 ₽, точная стоимость зависит от расстояния. При заказе кухни компенсируем оплату отдельного выезда.</p>
+            <div class="faq-answer"><p>После согласования проекта и расчёта контрольный замер перед договором бесплатный. Отдельный выезд до проекта в Екатеринбурге стоит 2 000 ₽. За городом ориентир 3 000 ₽, точная стоимость зависит от расстояния. При заказе кухни компенсируем оплату отдельного выезда.</p></div>
           </details>
           <details>
             <summary>Когда кухня будет готова? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>Многие комплектации уже есть на складе в Екатеринбурге. Кухни из наличия можем доставить и установить за 7 дней. Для некоторых комплектов монтаж возможен уже через 3 дня. Срок для вашего проекта уточним при расчёте и закрепим в договоре.</p>
+            <div class="faq-answer"><p>Многие комплектации уже есть на складе в Екатеринбурге. Кухни из наличия можем доставить и установить за 7 дней. Для некоторых комплектов монтаж возможен уже через 3 дня. Срок для вашего проекта уточним при расчёте и закрепим в договоре.</p></div>
           </details>
         </div>
       </div>
@@ -1377,6 +1384,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const faqAnimations = new WeakMap();
+    document.querySelector('.questions').addEventListener('click', (event) => {
+      const summary = event.target.closest('summary');
+      if (!summary || motion.matches || !Element.prototype.animate) return;
+
+      event.preventDefault();
+      const details = summary.parentElement;
+      const answer = summary.nextElementSibling;
+      const running = faqAnimations.get(details);
+      const closing = details.open && !running?.closing;
+      const height = details.open ? answer.getBoundingClientRect().height : 0;
+
+      running?.animation.cancel();
+      details.open = true;
+      details.classList.toggle('faq-closing', closing);
+
+      const animation = answer.animate(
+        [{height: height + 'px'}, {height: (closing ? 0 : answer.scrollHeight) + 'px'}],
+        {duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both'}
+      );
+      faqAnimations.set(details, {animation, closing});
+
+      animation.onfinish = () => {
+        details.open = !closing;
+        details.classList.remove('faq-closing');
+        faqAnimations.delete(details);
+        animation.cancel();
+      };
+    });
+
     if (!motion.matches && 'IntersectionObserver' in window) {
       const entrances = new IntersectionObserver((items, observer) => {
         for (const item of items) {
